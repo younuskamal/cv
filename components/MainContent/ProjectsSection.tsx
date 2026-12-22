@@ -74,7 +74,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ data, cardClass, isPd
 
                             {/* Expanded Content */}
                             <div
-                                className={`transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${isExpanded ? 'max-h-[600px] opacity-100 mt-6' : 'max-h-0 opacity-0'}`}
+                                className={`transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${isPdfMode ? 'max-h-none overflow-visible opacity-100 mt-6' : `overflow-hidden ${isExpanded ? 'max-h-[600px] opacity-100 mt-6' : 'max-h-0 opacity-0'}`}`}
                             >
                                 <div className={`pt-6 border-t ${isDarkMode ? 'border-slate-800' : 'border-slate-100'}`}>
                                     <p className={`text-[15px] leading-relaxed font-medium ${isDarkMode ? 'text-slate-300' : 'text-slate-600'}`}>

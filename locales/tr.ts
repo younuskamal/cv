@@ -4,12 +4,12 @@ export const tr: ResumeData = {
     name: "Younis Yasser Kamal",
     title: "Yazılım Geliştirici | Full-Stack, Masaüstü ve Otomasyon",
     typewriterTitles: ["Full-Stack Geliştirici", "Endüstriyel Otomasyon Mühendisi", "Masaüstü Uygulama Uzmanı"],
-    summary: "Python ve JavaScript alanındaki derin uzmanlığını, platformlar arası Masaüstü uygulamaları, yüksek performanslı Web uygulamaları ve Endüstriyel Otomasyon konusundaki özelleşmiş yetenekleriyle birleştiren profesyonel Full-Stack Geliştirici. Yazılım çözümleri ile gömülü sistemler (Arduino / PLC) arasında köprü kurarak entegre ve verimli teknik sistemler sunma konusunda uzmanım.",
+    summary: "Yazılım geliştirme, endüstriyel otomasyon ve saha operasyonlarında deneyimli mühendis ve full-stack geliştirici. Web ve masaüstü uygulamaları geliştirmenin ve yazılımları gömülü sistemlerle (Arduino / PLC) entegre etmenin yanı sıra saha faaliyetlerini denetleme, ekipleri yönetme, kamp işlerini ve günlük proje operasyonlarını koordine etme deneyimine sahiptir. Teknik bilgisini operasyon yönetimi ve proje ekipleriyle etkili iletişimle birleştirir.",
     contact: {
         email: "yonsy205@gmail.com",
         phone: "+90 552 732 4029",
         secondPhone: "+964 787 422 7668",
-        location: "Samsun, Türkiye",
+        location: "Erbil, Irak",
         birthDate: "18 Ağustos 2003",
     },
     highlights: [
@@ -91,6 +91,17 @@ export const tr: ResumeData = {
     ],
     experience: [
         {
+            role: "Kamp Sorumlusu ve Yerleşik Mühendis",
+            company: "ARGON | Site Slope Projesi (North Light ile sözleşmeli)",
+            location: "Ba'adri, Duhok, Kürdistan Bölgesi, Irak | 6 ay",
+            description: [
+                "İş gücünü yönetti ve denetledi; günlük görevleri dağıtarak ekip performansını takip etti.",
+                "Saha faaliyetlerini izledi, saha operasyonlarını ve günlük proje çalışmalarını koordine etti.",
+                "Kamp idaresini, konaklamayı ve günlük operasyonel gereksinimleri yönetti.",
+                "Ekipleri ve kaynakları koordine etti, operasyonel sorunları çözdü ve ilerleme ile sorunları proje yönetimine bildirdi."
+            ]
+        },
+        {
             role: "Full-Stack ve Masaüstü Uygulama Geliştirici",
             company: "Freelance / Teknoloji Çözümleri",
             location: "Uzaktan / Hibrit",
@@ -138,7 +149,7 @@ export const tr: ResumeData = {
         },
         {
             degree: "Elektrik-Elektronik Mühendisliği",
-            institution: "Mühendislik Fakültesi",
+            institution: "Ondokuz Mayıs Üniversitesi",
             location: "Samsun, Türkiye",
             keyValues: [
                 "Şu anda ileri düzey eğitimine devam etmektedir.",
@@ -164,6 +175,10 @@ export const tr: ResumeData = {
         {
             category: "Araçlar",
             items: ["Git/GitHub", "Docker", "PostgreSQL", "SQLite", "Figma"]
+        },
+        {
+            category: "Yönetim",
+            items: ["Ekip Liderliği", "İş Gücü Yönetimi", "Saha Denetimi", "Kamp Yönetimi", "Proje Koordinasyonu", "Saha Operasyonları", "Operasyon Yönetimi", "Kaynak Yönetimi", "Problem Çözme", "Karar Verme", "Teknik Raporlama", "İletişim", "Zaman Yönetimi"]
         }
     ],
     ui: {

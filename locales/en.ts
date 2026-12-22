@@ -4,12 +4,12 @@ export const en: ResumeData = {
     name: "Younis Yasser Kamal",
     title: "Software Developer | Full-Stack & Industrial Automation",
     typewriterTitles: ["Full-Stack Developer", "Industrial Automation Engineer", "Desktop App Specialist"],
-    summary: "Professional Full-Stack Developer combining deep expertise in Python and JavaScript with a specialization in cross-platform Desktop applications, high-performance Web apps, and Industrial Automation. I excel at bridging the gap between software solutions and embedded systems (Arduino / PLC) to deliver integrated, efficient technical systems.",
+    summary: "Engineer and full-stack developer with experience across software development, industrial automation, and field operations. Skilled in building web and desktop applications and integrating software with embedded systems (Arduino / PLC), alongside experience supervising site activities, leading workforces, and coordinating camp and day-to-day project operations. Combines technical knowledge with practical operational management and clear communication with project teams.",
     contact: {
         email: "yonsy205@gmail.com",
         phone: "+90 552 732 4029",
         secondPhone: "+964 787 422 7668",
-        location: "Samsun, Turkey",
+        location: "Erbil, Iraq",
         birthDate: "August 18, 2003",
     },
     highlights: [
@@ -96,6 +96,17 @@ export const en: ResumeData = {
     ],
     experience: [
         {
+            role: "Camp Boss & Resident Engineer",
+            company: "ARGON | Site Slope Project (contracted with North Light)",
+            location: "Ba'adri, Duhok, Kurdistan Region, Iraq | 6 months",
+            description: [
+                "Led and supervised the workforce, assigned daily responsibilities, and monitored team performance.",
+                "Monitored site activities and coordinated field operations and daily project work.",
+                "Managed camp administration, accommodation, and day-to-day operational requirements.",
+                "Coordinated teams and resources, addressed operational challenges, and reported progress and issues to project management."
+            ]
+        },
+        {
             role: "Full-Stack & Desktop Application Developer",
             company: "Freelance / Tech Solutions",
             location: "Remote / Hybrid",
@@ -143,7 +154,7 @@ export const en: ResumeData = {
         },
         {
             degree: "Electrical & Electronics Engineering",
-            institution: "Faculty of Engineering",
+            institution: "Ondokuz Mayıs University",
             location: "Samsun, Turkey",
             keyValues: [
                 "Currently in advanced studies.",
@@ -169,6 +180,10 @@ export const en: ResumeData = {
         {
             category: "Tools",
             items: ["Git/GitHub", "Docker", "PostgreSQL", "SQLite", "Figma"]
+        },
+        {
+            category: "Management",
+            items: ["Team Leadership", "Workforce Management", "Site Supervision", "Camp Management", "Project Coordination", "Field Operations", "Operations Management", "Resource Management", "Problem Solving", "Decision Making", "Technical Reporting", "Communication", "Time Management"]
         }
     ],
     ui: {

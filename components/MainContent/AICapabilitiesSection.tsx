@@ -83,7 +83,7 @@ const AICapabilitiesSection: React.FC<AICapabilitiesSectionProps> = ({ data, car
 
                             {/* Expanded Content */}
                             <div
-                                className={`transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${isExpanded ? 'max-h-[400px] opacity-100 mt-5' : 'max-h-0 opacity-0'}`}
+                                className={`transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${isPdfMode ? 'max-h-none overflow-visible opacity-100 mt-5' : `overflow-hidden ${isExpanded ? 'max-h-[400px] opacity-100 mt-5' : 'max-h-0 opacity-0'}`}`}
                             >
                                 <div className={`pt-5 border-t ${isDarkMode ? 'border-slate-800' : 'border-slate-100'}`}>
                                     <p className={`text-sm leading-relaxed font-medium mb-4 ${isDarkMode ? 'text-slate-300' : 'text-slate-600'}`}>

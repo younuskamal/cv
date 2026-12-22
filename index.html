@@ -6,9 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Younis Yasser Kamal - Professional Profile</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
-    integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
@@ -68,13 +65,25 @@
 
     @media print {
       @page {
-        margin: 0;
+        size: A4 portrait;
+        margin: 12mm;
       }
 
       body {
         background-color: white !important;
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
+      }
+
+      body.pdf-mode #root {
+        padding: 0;
+      }
+
+      body.pdf-mode #cv-content {
+        max-width: none !important;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
       }
 
       nav,

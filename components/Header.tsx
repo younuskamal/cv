@@ -11,6 +11,12 @@ interface HeaderProps {
 }
 
 const languages: LanguageCode[] = ['en', 'tr', 'ar', 'ku'];
+const professionalTitles: Record<LanguageCode, string> = {
+    en: "Engineer | Software Developer",
+    tr: "Mühendis | Yazılım Geliştirici",
+    ar: "مهندس | مطور برمجيات",
+    ku: "ئەندازیار | گەشەپێدەری سۆفتوێر"
+};
 
 const Header: React.FC<HeaderProps> = ({ lang, setLang, isPdfMode, isDarkMode, toggleDarkMode }) => {
     if (isPdfMode) return null;
@@ -60,7 +66,7 @@ const Header: React.FC<HeaderProps> = ({ lang, setLang, isPdfMode, isDarkMode, t
                     <div className={`w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl text-white flex items-center justify-center font-bold text-base md:text-lg shadow-lg ${isDarkMode ? 'bg-blue-600 shadow-blue-900/50' : 'bg-slate-900 shadow-slate-200'}`}>YY</div>
                     <div className="flex flex-col">
                         <span className="text-xs md:text-sm font-extrabold tracking-tight leading-none uppercase">YOUNIS YASSER</span>
-                        <span className="text-[8px] md:text-[10px] text-blue-500 font-bold uppercase tracking-widest mt-0.5">Software Developer</span>
+                        <span className="text-[8px] md:text-[10px] text-blue-500 font-bold uppercase tracking-widest mt-0.5">{professionalTitles[lang]}</span>
                     </div>
                 </div>
 

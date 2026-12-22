@@ -56,7 +56,7 @@ const ExperienceSection: React.FC<ExperienceSectionProps> = ({ data, cardClass, 
                                 )}
                             </div>
 
-                            <div className={`overflow-hidden transition-all duration-500 ease-in-out ${isExpanded ? 'max-h-[500px] opacity-100 mt-4' : 'max-h-0 opacity-0'}`}>
+                            <div className={`transition-all duration-500 ease-in-out ${isPdfMode ? 'max-h-none overflow-visible opacity-100 mt-4' : `overflow-hidden ${isExpanded ? 'max-h-[500px] opacity-100 mt-4' : 'max-h-0 opacity-0'}`}`}>
                                 <ul className={`grid grid-cols-1 gap-3 pt-4 border-t ${isDarkMode ? 'border-slate-800' : 'border-slate-100'}`}>
                                     {job.description.map((desc, i) => (
                                         <li key={i} className={`flex items-start gap-4 text-[15px] leading-relaxed ${isDarkMode ? 'text-slate-300' : 'text-slate-600'}`}>

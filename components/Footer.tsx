@@ -11,7 +11,8 @@ interface FooterProps {
 const Footer: React.FC<FooterProps> = ({ isPdfMode, contact, isRtl }) => {
     if (isPdfMode) return null;
 
-    const cleanPhone = contact?.phone.replace(/\s+/g, '').replace('+', '') || '';
+    const whatsappPhone = contact?.secondPhone || contact?.phone;
+    const cleanPhone = whatsappPhone?.replace(/\s+/g, '').replace('+', '') || '';
     const whatsappMessage = isRtl
         ? "مرحباً، لقد اطلعت على سيرتك الذاتية وأود التواصل معك."
         : "Hello, I viewed your resume and I'd like to get in touch.";

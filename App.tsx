@@ -68,91 +68,28 @@ const App: React.FC = () => {
     setIsDownloading(true);
     setIsPdfMode(true);
     const wasDarkMode = isDarkMode;
+    const previousTitle = document.title;
     setIsDarkMode(false); // Force Light Mode for clean PDF
-
-    // Wait longer for complete render + animations to settle
-    await new Promise(resolve => setTimeout(resolve, 1500));
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    if (typeof (window as any).html2pdf === 'undefined') {
-      window.print();
-      setIsDownloading(false);
-      setIsPdfMode(false);
-      setIsDarkMode(wasDarkMode);
-      return;
-    }
-
-    const element = document.getElementById('cv-content');
-
-    // Optimized settings for professional PDF
-    const opt = {
-      margin: [12, 12, 12, 12], // Balanced margins in mm
-      filename: `Younis_Yasser_Kamal_CV_${lang.toUpperCase()}.pdf`,
-      image: {
-        type: 'jpeg',
-        quality: 0.95 // High quality
-      },
-      html2canvas: {
-        scale: 3, // Ultra-high quality
-        useCORS: true,
-        scrollY: -window.scrollY,
-        scrollX: 0,
-        windowWidth: 1100, // Optimal for A4
-        windowHeight: element?.scrollHeight || 2500,
-        logging: false,
-        letterRendering: true,
-        allowTaint: false,
-        backgroundColor: '#ffffff',
-        imageTimeout: 0,
-        removeContainer: true,
-        ignoreElements: (element: Element) => {
-          return (
-            element.classList.contains('print:hidden') ||
-            element.hasAttribute('data-html2canvas-ignore') ||
-            element.getAttribute('data-pdf-ignore') === 'true'
-          );
-        }
-      },
-      jsPDF: {
-        unit: 'mm',
-        format: 'a4',
-        orientation: 'portrait',
-        compress: true,
-        precision: 2
-      },
-      pagebreak: {
-        mode: ['avoid-all', 'css', 'legacy'],
-        before: ['.page-break-before', '.break-before'],
-        after: ['.page-break-after', '.break-after'],
-        avoid: [
-          '.break-inside-avoid',
-          'img',
-          'table',
-          'tr',
-          '.card',
-          '.profile-section',
-          '.experience-item',
-          '.education-item',
-          '.project-card'
-        ]
-      }
-    };
+    document.title = `Younis_Yasser_Kamal_CV_${lang.toUpperCase()}`;
 
     try {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      await (window as any).html2pdf().set(opt).from(element).save();
-    } catch (error) {
-      console.error('PDF generation failed', error);
+      await document.fonts.ready;
+      await Promise.all(Array.from(document.images).map(image =>
+        image.decode().catch(() => undefined)
+      ));
+      // Wait for React and the PDF styles to reach the browser's print layout.
+      await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       window.print();
     } finally {
       setIsDownloading(false);
       setIsPdfMode(false);
       setIsDarkMode(wasDarkMode);
+      document.title = previousTitle;
     }
   };
 
   const cardClass = isPdfMode
-    ? "bg-white border border-slate-200 shadow-lg rounded-3xl p-6 mb-6 break-inside-avoid relative overflow-hidden" // PDF Mode: Boxed, Shadowed, Clean
+    ? "bg-white border border-slate-200 shadow-lg rounded-3xl p-6 mb-6 relative overflow-visible" // PDF Mode: Boxed, Shadowed, Clean
     : `${isDarkMode
       ? 'bg-slate-900/60 backdrop-blur-xl border-slate-700/50 shadow-lg'
       : 'bg-white/70 backdrop-blur-xl border-white/50 shadow-xl shadow-slate-200/50'}
